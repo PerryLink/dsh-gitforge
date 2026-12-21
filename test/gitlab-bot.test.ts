@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { buildApiEndpoint, GitForgeBridge } from '../src/core.ts'
-import { assertSafeForgeUrl, truncateDiff } from '../src/guards.ts'
-import { apply } from '../src/index.ts'
+import { buildApiEndpoint, GitForgeBridge } from '../lib/core.js'
+import { assertSafeForgeUrl, truncateDiff } from '../lib/guards.js'
+import { apply } from '../lib/index.js'
 
 const mkUrl = (scheme: string, host: string) => `${scheme}://${host}`
 
@@ -25,13 +25,13 @@ test('SSRF blocks metadata IP and requires explicit allowlist for private self-h
 
 test('readOnly hides write tools and blocks postReview without ctx.approval', async () => {
   const registered: Array<{ name: string }> = []
-  let hook: ((p: { toolName?: string }) => void) | undefined
+  let hook: ((exec: { name: string; arguments?: unknown }, next: () => Promise<{ kind: 'allow' }>) => unknown) | undefined
   await apply({
     tools: { register: (t: { name: string }) => registered.push(t) },
-    on: (ev: string, fn: (p: { toolName?: string }) => void) => { if (ev === 'tools/pre-execute') hook = fn },
+    on: (ev: string, fn: (...args: any[]) => unknown) => { if (ev === 'tools/pre-execute') hook = fn as typeof hook },
   } as never)
   assert.equal(registered.length, 6)
-  assert.throws(() => hook?.({ toolName: 'gitforge_post_review' }), /E_GITFORGE_PREEXEC_BLOCKED/)
+  await assert.rejects(async () => await hook?.({ name: 'gitforge_post_review', arguments: {} }, async () => ({ kind: 'allow' as const })), /E_GITFORGE_PREEXEC_BLOCKED/)
 
   const rw = new GitForgeBridge({
     readOnly: false,
