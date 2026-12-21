@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "GitLab & Gitee Bot",
+    "description": "Unified GitLab and Gitee connector with enterprise CA support, bounded diff truncation, and 3-layer read-only guards."
+  }
+}

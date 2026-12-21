@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "GitLab / Gitee 统一代码托管桥",
+    "description": "支持 GitLab（含企业自建 CA）与 Gitee 的统一代码托管连接器，内置 Diff 限流与三层只读防绕过。"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "name": "dsh-gitforge",
+  "version": "0.1.0",
+  "description": "Unified GitLab and Gitee code-forge connector for DeepSeek Harness: native fetch, custom enterprise CA support, bounded diff truncation, dsh-keyseam auth, and 3-layer read-only review/issue write protection.",
+  "type": "module",
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": { "types": "./lib/index.d.ts", "default": "./lib/index.js" },
+    "./contracts": { "types": "./lib/contracts.d.ts", "default": "./lib/contracts.js" },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": ["lib", "cordis.patch.yml", "icon.svg", "locale/*.json", "README.md", "LICENSE"],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "capabilities": [
+      "tools:gitforge_search_repos",
+      "tools:gitforge_list_mrs",
+      "tools:gitforge_get_mr_diff",
+      "tools:gitforge_post_review",
+      "tools:gitforge_list_issues",
+      "tools:gitforge_update_issue",
+      "tools:gitforge_get_pipeline",
+      "tools:gitforge_get_file",
+      "credentials:perrylinkSecret",
+      "approval:gitforge-write"
+    ]
+  },
+  "dshWorkshop": {
+    "schema": "omdsh-workshop-package/v1",
+    "type": "plugin",
+    "integration": { "protocol": "harness-profile", "artifact": "cordis.patch.yml" },
+    "install": { "mode": "transactional", "adapter": "profile-bundle", "failurePolicy": "generation-rollback", "touchesCurrentBeforeActivation": false },
+    "lifecycle": { "activation": "restart-profile", "dispose": "supported" },
+    "permissions": ["network:gitforge-ssrf-guarded", "credentials:secret-seam", "approval:gitforge-write"],
+    "compatibility": { "dshVersions": ["0.3.0-rc.4"] }
+  },
+  "engines": { "node": ">=24.9.0 <25", "dsh": ">=0.3.0-rc.4 <0.4.0-0" },
+  "packageManager": "pnpm@11.28.5",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test test/*.test.ts",
+    "gate": "node scripts/gate.mjs",
+    "check": "pnpm run typecheck && pnpm run build && pnpm test && pnpm run gate"
+  },
+  "keywords": ["deepseek-harness", "dsh", "dsh-plugin", "perrylink", "gitlab", "gitee", "code-review"],
+  "license": "Apache-2.0",
+  "icon": "icon.svg",
+  "author": "PerryLink",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PerryLink/dsh-gitforge.git"
+  },
+  "homepage": "https://github.com/PerryLink/dsh-gitforge#readme",
+  "bugs": {
+    "url": "https://github.com/PerryLink/dsh-gitforge/issues"
+  },
+  "publishConfig": { "access": "public" },
+  "peerDependencies": { "@deepseek-ai/cordis": "^4.2.1", "@deepseek-ai/dsh-tools": ">=0.3.0-rc.4 <0.4.0-0" },
+  "devDependencies": { "@deepseek-ai/cordis": "4.2.1", "@deepseek-ai/dsh-tools": "0.3.0-rc.4", "@types/node": "^24.0.0", "typescript": "7.0.2" }
+}

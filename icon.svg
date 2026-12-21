@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="PerryLink GitLab Bot">
+  <rect width="128" height="128" rx="28" fill="#0b1020"/>
+  <rect x="10" y="10" width="108" height="108" rx="22" fill="#141b30" stroke="#fb923c" stroke-width="3"/>
+  <path d="M64 96L28 62l12-34 12 28h24l12-28 12 34-36 34z" fill="#1e293b" stroke="#fdba74" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>

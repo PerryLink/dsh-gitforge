@@ -1,0 +1,9 @@
+- insert:
+    - id: perrylink-gitlab-bot
+      name: 'dsh-gitforge'
+      config:
+        enabled: true
+        readOnly: true
+        maxDiffBytes: 8192
+        perPage: 20
+        allowedHosts: []
