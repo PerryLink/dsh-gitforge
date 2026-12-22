@@ -1,11 +1,111 @@
-# dsh-gitforge（GitLab + Gitee 统一代码托管连接器）
+# dsh-gitforge
 
-> **npm 包名**：`dsh-gitforge` · **Cordis Row ID**：`perrylink-gitlab-bot` · **Wave 2 (P1)**
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
-## 能力边界与安全模型
-- 统一抽象 GitLab（含企业自建实例自定义 CA PEM）与 Gitee API，基于 Node 24 原生 `fetch` 零重型依赖。
-- Diff 自动截断至 `<=8 KB`（G8），与 `dsh-auto-review` 评审格式兼容。
-- 默认 `readOnly: true` 隐藏 `gitforge_post_review` / `gitforge_update_issue`，开启写模式后强制触发 Fail-Closed `ctx.approval`。
+English | [简体中文](README-zh.md)
 
-## 工具清单（8 个，只读默认暴露 6 个）
-`gitforge_search_repos` · `gitforge_list_mrs` · `gitforge_get_mr_diff` · `gitforge_post_review` · `gitforge_list_issues` · `gitforge_update_issue` · `gitforge_get_pipeline` · `gitforge_get_file`
+**Unified GitLab and Gitee code-forge connector for DeepSeek Harness — native `fetch`, enterprise custom CA PEM support, bounded diff truncation, `dsh-keyseam` auth, and 3-layer read-only protection.**
+
+<!-- automd:compat -->
+DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero runtime dependencies
+<!-- /automd:compat -->
+
+## Overview
+
+`dsh-gitforge` (Cordis Row ID: `perrylink-gitlab-bot`) unifies GitLab (including self-hosted enterprise instances with custom CA PEM certificates) and Gitee APIs behind a single zero-dependency connector built on Node 24 native `fetch`. Diffs are automatically bounded to `<=8 KB` for context safety and formatted to interoperate with `dsh-auto-review`, while authentication flows through `dsh-keyseam` and write tools remain hidden by default.
+
+## Quick Start
+
+Install the plugin and add its profile patch (`cordis.patch.yml`):
+
+```bash
+dsh plugin install dsh-gitforge
+```
+
+```yaml
+- insert:
+    - id: perrylink-gitlab-bot
+      name: 'dsh-gitforge'
+      config:
+        enabled: true
+        readOnly: true
+        maxDiffBytes: 8192
+        perPage: 20
+        allowedHosts: []
+```
+
+Use the six read-only tools immediately to search repositories, inspect merge/pull requests, read bounded diffs, check pipelines, and browse files; set `readOnly: false` only when you want approval-gated review posting or issue updates.
+
+## Core Capabilities
+
+- **Unified GitLab & Gitee abstraction**: Covers both GitLab (cloud and self-hosted enterprise instances with custom CA PEM) and Gitee with zero heavy SDK dependencies.
+- **Bounded diff retrieval (`gitforge_get_mr_diff`)**: Automatically truncates diffs to `<= maxDiffBytes` (`8192` bytes by default) in a format compatible with `dsh-auto-review`.
+- **Zero-plaintext authentication**: Injects API tokens in host memory via `dsh-keyseam` (`perrylinkSecret`) with SSRF host validation.
+- **Three-layer read-only protection**: Defaults to `readOnly: true`, exposing 6 read-only tools and hiding `gitforge_post_review` and `gitforge_update_issue`; write mode enforces Fail-Closed `ctx.approval`.
+
+## How It Works
+
+Each API call checks the destination host against SSRF rules and `allowedHosts`, acquires a host-bound token lease from `dsh-keyseam`, and issues a native Node 24 `fetch` request. Diffs and lists are bounded by `maxDiffBytes` and `perPage`. When `readOnly` is `false`, `gitforge_post_review` and `gitforge_update_issue` require explicit Fail-Closed `ctx.approval` before mutating remote state.
+
+## Commands, Tools & UI
+
+| Tool | Default Visibility (`readOnly: true`) | Purpose |
+|---|---|---|
+| `gitforge_search_repos` | Exposed | Search repositories across configured GitLab and Gitee hosts |
+| `gitforge_list_mrs` | Exposed | List merge requests / pull requests |
+| `gitforge_get_mr_diff` | Exposed | Fetch bounded MR/PR diff (`<= maxDiffBytes`) |
+| `gitforge_list_issues` | Exposed | List repository issues |
+| `gitforge_get_pipeline` | Exposed | Inspect CI/CD pipeline status and jobs |
+| `gitforge_get_file` | Exposed | Read a file at a specific branch, tag, or commit |
+| `gitforge_post_review` | Hidden (write mode + approval) | Post review comments after Fail-Closed `ctx.approval` |
+| `gitforge_update_issue` | Hidden (write mode + approval) | Update issue state, labels, or comments after Fail-Closed `ctx.approval` |
+
+## Configuration
+
+Configurable options are `enabled` (`true`), `readOnly` (`true`), `maxDiffBytes` (`8192`), `perPage` (`20`), and `allowedHosts` (`[]`). See [docs/configuration.md](docs/configuration.md) for the complete schema.
+
+## Security Boundaries, Permissions & Known Limitations
+
+- **Three-layer read-only default**: Hides `gitforge_post_review` and `gitforge_update_issue` when `readOnly: true` and blocks bypass attempts at `tools/pre-execute`.
+- **SSRF & host allowlist**: Protects against unintended internal host traversal while supporting explicit enterprise hosts via `allowedHosts` and custom CA PEM.
+- **Zero-plaintext tokens**: Credentials come exclusively from `dsh-keyseam` (`perrylinkSecret`).
+- **Context budget**: Diffs are capped at `maxDiffBytes` (`8192` bytes by default) to prevent oversized patches from flooding the prompt.
+
+## Compatibility
+
+- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.4.0-0`
+- **Node.js**: `>=24.9.0 <25`
+- **Peer dependencies**: `@deepseek-ai/cordis ^4.2.1`, `@deepseek-ai/dsh-tools >=0.3.0-rc.4 <0.4.0-0`
+- **Runtime dependencies**: None (zero dependencies)
+
+## Extensions & Advanced Usage
+
+- **Pair with `dsh-auto-review`**: Pipe `gitforge_get_mr_diff` output directly into `dsh-auto-review` for structured code review checklists before posting via `gitforge_post_review`.
+- **Self-hosted enterprise GitLab**: Add your internal GitLab hostname to `allowedHosts` and supply your enterprise CA PEM.
+
+## FAQ
+
+**Does `dsh-gitforge` support self-hosted GitLab with an internal CA certificate?**
+Yes. Configure `allowedHosts` for your enterprise instance and provide the custom CA PEM.
+
+**How many tools are exposed in default read-only mode?**
+6 read-only tools are exposed; `gitforge_post_review` and `gitforge_update_issue` stay hidden unless `readOnly: false` is set, and still require Fail-Closed `ctx.approval`.
+
+**Where are GitLab/Gitee personal access tokens stored?**
+They are resolved in host memory via `dsh-keyseam` (`perrylinkSecret`) and never exposed in plain text to the model.
+
+## Ecosystem & Interoperability
+
+`dsh-gitforge` (`perrylink-gitlab-bot`) interoperates with `dsh-keyseam` and `dsh-auto-review` as part of the PerryLink Wave 2 bridge suite. Browse the full catalog in [docs/family.md](docs/family.md).
+
+## Development & License
+
+```bash
+pnpm install
+pnpm run check
+```
+
+Licensed under the [Apache-2.0](LICENSE) license.
+
+<!-- automd:footer -->
+<!-- /automd:footer -->
