@@ -26,10 +26,7 @@ function defineTool<S extends ParameterSchemaSpec, R>(options: {
 }
 
 export const name = 'dsh-gitforge'
-export const inject = {
-  required: ['tools'] as const,
-  optional: ['perrylinkSecret', 'approval'] as const,
-}
+export const inject = ['tools'] as const
 
 export interface GitForgeContext extends Context {
   approval?: ApprovalGate
@@ -101,10 +98,10 @@ export function createTools(bridge: GitForgeBridge, config: GitForgeConfig, appr
     : [searchRepos, listMrs, getMrDiff, postReview, listIssues, updateIssue, getPipeline, getFile]
 }
 
-export async function apply(ctx: GitForgeContext, rawConfig: Partial<GitForgeConfig> = {}): Promise<GitForgeBridge> {
+export async function apply(ctx: GitForgeContext, rawConfig: Partial<GitForgeConfig> = {}): Promise<void> {
   const config: GitForgeConfig = { ...DEFAULT_GITFORGE_CONFIG, ...rawConfig }
   const bridge = new GitForgeBridge(config)
-  if (!config.enabled) return bridge
+  if (!config.enabled) return
 
   ctx.on?.('tools/pre-execute', async (exec, next) => {
     if (exec.name && WRITE_TOOLS.has(exec.name) && config.readOnly) {
@@ -114,9 +111,8 @@ export async function apply(ctx: GitForgeContext, rawConfig: Partial<GitForgeCon
   })
 
   const registerAll = () => {
-    for (const tool of createTools(bridge, config, ctx.approval)) ctx.tools.register(tool)
+    for (const tool of createTools(bridge, config, ctx.get('approval'))) ctx.tools.register(tool)
   }
   if (typeof ctx.effect === 'function') ctx.effect(() => { registerAll(); return () => {} })
   else registerAll()
-  return bridge
 }
