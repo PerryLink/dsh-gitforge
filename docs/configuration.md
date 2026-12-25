@@ -7,7 +7,7 @@ This document describes the configuration schema and registered tools for `dsh-g
 ```yaml
 - insert:
     - id: perrylink-gitlab-bot
-      name: 'dsh-gitforge'
+      name: '@perrylink/dsh-gitforge'
       config:
         enabled: true
         readOnly: true

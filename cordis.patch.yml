@@ -1,6 +1,6 @@
 - insert:
     - id: perrylink-gitlab-bot
-      name: 'dsh-gitforge'
+      name: '@perrylink/dsh-gitforge'
       config:
         enabled: true
         readOnly: true

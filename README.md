@@ -19,13 +19,13 @@ DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero runt
 Install the plugin and add its profile patch (`cordis.patch.yml`):
 
 ```bash
-dsh plugin install dsh-gitforge
+dsh plugin install @perrylink/dsh-gitforge
 ```
 
 ```yaml
 - insert:
     - id: perrylink-gitlab-bot
-      name: 'dsh-gitforge'
+      name: '@perrylink/dsh-gitforge'
       config:
         enabled: true
         readOnly: true

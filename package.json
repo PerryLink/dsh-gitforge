@@ -1,6 +1,6 @@
 {
-  "name": "dsh-gitforge",
-  "version": "0.1.1",
+  "name": "@perrylink/dsh-gitforge",
+  "version": "0.1.2",
   "description": "Unified GitLab and Gitee code-forge connector for DeepSeek Harness: native fetch, custom enterprise CA support, bounded diff truncation, dsh-keyseam auth, and 3-layer read-only review/issue write protection.",
   "type": "module",
   "main": "./lib/index.js",
