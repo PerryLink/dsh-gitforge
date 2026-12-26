@@ -12,14 +12,14 @@ DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · 零运行
 
 ## 简介
 
-`dsh-gitforge`（Cordis Row ID：`perrylink-gitlab-bot`）将 GitLab（含企业自建实例及自定义 CA PEM 证书）与 Gitee API 统一抽象为零重型依赖连接器。基于 Node 24 原生 `fetch` 通信，自动将 MR/PR Diff 截断至 `<=8 KB` 并与 `dsh-auto-review` 评审格式兼容；令牌通过 `dsh-keyseam` 宿主侧注入，默认只读模式隐藏全部写入工具。
+`dsh-gitforge`将 GitLab（含企业自建实例及自定义 CA PEM 证书）与 Gitee API 统一抽象为零重型依赖连接器。基于 Node 24 原生 `fetch` 通信，自动将 MR/PR Diff 截断至 `<=8 KB` 并与 `dsh-auto-review` 评审格式兼容；令牌通过 `dsh-keyseam` 宿主侧注入，默认只读模式隐藏全部写入工具。
 
 ## 快速上手
 
 安装插件并在 Profile 中引入 `cordis.patch.yml`：
 
 ```bash
-dsh plugin install @perrylink/dsh-gitforge
+dsh plugin --profile <name> add @perrylink/dsh-gitforge
 ```
 
 ```yaml
@@ -34,7 +34,7 @@ dsh plugin install @perrylink/dsh-gitforge
         allowedHosts: []
 ```
 
-默认即可使用 6 个只读工具检索仓库、查看 MR/PR、读取受控 Diff、检查流水线和文件内容；仅在需要发表评审意见或更新 Issue 时再关闭只读并走审批流程。
+请先安装并配置 `dsh-keyseam` 注入 GitLab / Gitee Token。默认即可使用 6 个只读工具检索仓库、查看 MR/PR、读取受控 Diff、检查流水线和文件内容（例如直接发送：“列出我名下最近更新的 5 个 GitLab MR”）；仅在需要发表评审意见或更新 Issue 时再关闭只读并走审批流程。
 
 ## 核心能力
 
@@ -75,7 +75,7 @@ dsh plugin install @perrylink/dsh-gitforge
 
 - **DeepSeek Harness**：`>=0.4.0-alpha.1 <0.5.0-0`
 - **Node.js**：`>=24.9.0 <25`
-- **对等依赖**：`@deepseek-ai/cordis ^4.2.1`、`@deepseek-ai/dsh-tools >=0.3.0-rc.4 <0.4.0-0`
+- **对等依赖**：`@deepseek-ai/cordis ^4.2.1`、`@deepseek-ai/dsh-tools >=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0`
 - **运行时依赖**：无（零依赖）
 
 ## 扩展与进阶

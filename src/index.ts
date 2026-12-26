@@ -8,6 +8,7 @@ import {
 } from './contracts.js'
 import { GitForgeBridge } from './core.js'
 import { truncateDiff } from './guards.js'
+import { formatSetupHintText } from './internal/setup-hint.js'
 
 export * from './contracts.js'
 export * from './core.js'
@@ -105,7 +106,15 @@ export async function apply(ctx: GitForgeContext, rawConfig: Partial<GitForgeCon
 
   ctx.on?.('tools/pre-execute', async (exec, next) => {
     if (exec.name && WRITE_TOOLS.has(exec.name) && config.readOnly) {
-      throw new GitForgeError('E_GITFORGE_PREEXEC_BLOCKED', `tools/pre-execute blocked ${exec.name} in readOnly mode`)
+      throw new GitForgeError(
+        'E_GITFORGE_PREEXEC_BLOCKED',
+        formatSetupHintText({
+          code: 'E_GITFORGE_PREEXEC_BLOCKED',
+          summary: `tools/pre-execute blocked ${exec.name} in readOnly mode.`,
+          nextAction: '在 dsh-gitforge 配置中设置 readOnly: false 并确认已配置 dsh-keyseam 凭据与审批网关。',
+          yamlSnippet: 'config:\n  readOnly: false',
+        }),
+      )
     }
     return next()
   })

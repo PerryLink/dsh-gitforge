@@ -12,14 +12,17 @@ DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero runt
 
 ## Overview
 
-`dsh-gitforge` (Cordis Row ID: `perrylink-gitlab-bot`) unifies GitLab (including self-hosted enterprise instances with custom CA PEM certificates) and Gitee APIs behind a single zero-dependency connector built on Node 24 native `fetch`. Diffs are automatically bounded to `<=8 KB` for context safety and formatted to interoperate with `dsh-auto-review`, while authentication flows through `dsh-keyseam` and write tools remain hidden by default.
+`dsh-gitforge` unifies GitLab (including self-hosted enterprise instances with custom CA PEM certificates) and Gitee APIs behind a single zero-dependency connector built on Node 24 native `fetch`. Diffs are automatically bounded to `<=8 KB` for context safety and formatted to interoperate with `dsh-auto-review`, while authentication flows through `dsh-keyseam` and write tools remain hidden by default.
 
 ## Quick Start
+
+> **Before You Start**: Store your GitLab / Gitee personal access token in `dsh-keyseam` (`perrylinkSecret`) first, and add your forge hostname to `allowedHosts`. Defaults to `readOnly: true` (write tools stay hidden until `readOnly: false`).
 
 Install the plugin and add its profile patch (`cordis.patch.yml`):
 
 ```bash
-dsh plugin install @perrylink/dsh-gitforge
+dsh plugin --profile <name> add @perrylink/dsh-gitforge
+# Replace <name> with `desktop` (DSH Desktop) or `web` (CLI/Web)
 ```
 
 ```yaml
@@ -34,7 +37,7 @@ dsh plugin install @perrylink/dsh-gitforge
         allowedHosts: []
 ```
 
-Use the six read-only tools immediately to search repositories, inspect merge/pull requests, read bounded diffs, check pipelines, and browse files; set `readOnly: false` only when you want approval-gated review posting or issue updates.
+**First prompt to try**: `List open merge/pull requests in my configured GitLab/Gitee repository` (uses the 6 read-only tools immediately; set `readOnly: false` only when you want approval-gated review posting or issue updates).
 
 ## Core Capabilities
 
@@ -75,7 +78,7 @@ Configurable options are `enabled` (`true`), `readOnly` (`true`), `maxDiffBytes`
 
 - **DeepSeek Harness**: `>=0.4.0-alpha.1 <0.5.0-0`
 - **Node.js**: `>=24.9.0 <25`
-- **Peer dependencies**: `@deepseek-ai/cordis ^4.2.1`, `@deepseek-ai/dsh-tools >=0.3.0-rc.4 <0.4.0-0`
+- **Peer dependencies**: `@deepseek-ai/cordis ^4.2.1`, `@deepseek-ai/dsh-tools >=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0`
 - **Runtime dependencies**: None (zero dependencies)
 
 ## Extensions & Advanced Usage
