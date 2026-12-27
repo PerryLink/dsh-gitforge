@@ -9,7 +9,7 @@ English | [简体中文](README-zh.md)
 **Unified GitLab and Gitee code-forge connector for DeepSeek Harness — native `fetch`, enterprise custom CA PEM support, bounded diff truncation, `dsh-keyseam` auth, and 3-layer read-only protection.**
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero runtime dependencies
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · Zero runtime dependencies
 <!-- /automd:compat -->
 
 ## Overview
@@ -79,7 +79,7 @@ Configurable options are `enabled` (`true`), `readOnly` (`true`), `maxDiffBytes`
 ## Compatibility
 
 - **DeepSeek Harness**: `>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**: `>=24.9.0 <25`
+- **Node.js**: `>=24.9.0 <25 || >=26.13.1`
 - **Peer dependencies**: `@deepseek-ai/cordis ^4.2.1`, `@deepseek-ai/dsh-tools >=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0`
 - **Runtime dependencies**: None (zero dependencies)
 
