@@ -19,13 +19,13 @@ DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 ·
 安装插件并在 Profile 中引入 `cordis.patch.yml`：
 
 ```bash
-dsh plugin --profile <name> add @perrylink/dsh-gitforge
+dsh plugin --profile <name> add dsh-gitforge
 ```
 
 ```yaml
 - insert:
     - id: perrylink-gitlab-bot
-      name: '@perrylink/dsh-gitforge'
+      name: 'dsh-gitforge'
       config:
         enabled: true
         readOnly: true
