@@ -1,4 +1,4 @@
-# dsh-gitforge
+# dsh-forge-git
 
 [简体中文](README.md) · [English](README-en.md)
 
@@ -14,7 +14,7 @@ DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 ·
 
 ## Overview
 
-`dsh-gitforge` unifies GitLab (including self-hosted enterprise instances with custom CA PEM certificates) and Gitee APIs behind a single zero-dependency connector built on Node 24 native `fetch`. Diffs are automatically bounded to `<=8 KB` for context safety and formatted to interoperate with `dsh-auto-review`, while authentication flows through `dsh-keyseam` and write tools remain hidden by default.
+`dsh-forge-git` unifies GitLab (including self-hosted enterprise instances with custom CA PEM certificates) and Gitee APIs behind a single zero-dependency connector built on Node 24 native `fetch`. Diffs are automatically bounded to `<=8 KB` for context safety and formatted to interoperate with `dsh-auto-review`, while authentication flows through `dsh-keyseam` and write tools remain hidden by default.
 
 ## Quick Start
 
@@ -23,14 +23,14 @@ DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 ·
 Install the plugin and add its profile patch (`cordis.patch.yml`):
 
 ```bash
-dsh plugin --profile <name> add dsh-gitforge
+dsh plugin --profile <name> add dsh-forge-git
 # Replace <name> with `desktop` (DSH Desktop) or `web` (CLI/Web)
 ```
 
 ```yaml
 - insert:
     - id: perrylink-gitlab-bot
-      name: 'dsh-gitforge'
+      name: 'dsh-forge-git'
       config:
         enabled: true
         readOnly: true
@@ -90,7 +90,7 @@ Configurable options are `enabled` (`true`), `readOnly` (`true`), `maxDiffBytes`
 
 ## FAQ
 
-**Does `dsh-gitforge` support self-hosted GitLab with an internal CA certificate?**
+**Does `dsh-forge-git` support self-hosted GitLab with an internal CA certificate?**
 Yes. Configure `allowedHosts` for your enterprise instance and provide the custom CA PEM.
 
 **How many tools are exposed in default read-only mode?**
@@ -101,7 +101,7 @@ They are resolved in host memory via `dsh-keyseam` (`perrylinkSecret`) and never
 
 ## Ecosystem & Interoperability
 
-`dsh-gitforge` (`perrylink-gitlab-bot`) interoperates with `dsh-keyseam` and `dsh-auto-review` as part of the PerryLink Wave 2 bridge suite. Browse the full catalog in [docs/family.md](docs/family.md).
+`dsh-forge-git` (`perrylink-gitlab-bot`) interoperates with `dsh-keyseam` and `dsh-auto-review` as part of the PerryLink Wave 2 bridge suite. Browse the full catalog in [docs/family.md](docs/family.md).
 
 ## Development & License
 

@@ -26,7 +26,7 @@ function defineTool<S extends ParameterSchemaSpec, R>(options: {
   return baseDefineTool(options as never)
 }
 
-export const name = 'dsh-gitforge'
+export const name = 'dsh-forge-git'
 export const inject = ['tools'] as const
 
 export interface GitForgeContext extends Context {
@@ -111,7 +111,7 @@ export async function apply(ctx: GitForgeContext, rawConfig: Partial<GitForgeCon
         formatSetupHintText({
           code: 'E_GITFORGE_PREEXEC_BLOCKED',
           summary: `tools/pre-execute blocked ${exec.name} in readOnly mode.`,
-          nextAction: '在 dsh-gitforge 配置中设置 readOnly: false 并确认已配置 dsh-keyseam 凭据与审批网关。',
+          nextAction: '在 dsh-forge-git 配置中设置 readOnly: false 并确认已配置 dsh-keyseam 凭据与审批网关。',
           yamlSnippet: 'config:\n  readOnly: false',
         }),
       )
@@ -129,6 +129,6 @@ export async function apply(ctx: GitForgeContext, rawConfig: Partial<GitForgeCon
       for (const dispose of disposers.reverse()) dispose()
     }
   }
-  if (typeof ctx.effect === 'function') ctx.effect(registerAll, 'dsh-gitforge: tools')
+  if (typeof ctx.effect === 'function') ctx.effect(registerAll, 'dsh-forge-git: tools')
   else registerAll()
 }

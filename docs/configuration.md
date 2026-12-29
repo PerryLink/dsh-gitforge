@@ -1,13 +1,13 @@
-# Configuration — dsh-gitforge (`perrylink-gitlab-bot`)
+# Configuration — dsh-forge-git (`perrylink-gitlab-bot`)
 
-This document describes the configuration schema and registered tools for `dsh-gitforge` (Cordis Row ID: `perrylink-gitlab-bot`).
+This document describes the configuration schema and registered tools for `dsh-forge-git` (Cordis Row ID: `perrylink-gitlab-bot`).
 
 ## Profile Configuration (`cordis.patch.yml`)
 
 ```yaml
 - insert:
     - id: perrylink-gitlab-bot
-      name: 'dsh-gitforge'
+      name: 'dsh-forge-git'
       config:
         enabled: true
         readOnly: true

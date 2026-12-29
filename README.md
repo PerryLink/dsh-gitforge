@@ -1,4 +1,4 @@
-# dsh-gitforge
+# dsh-forge-git
 
 [简体中文](README.md) · [English](README-en.md)
 
@@ -14,24 +14,24 @@ DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 ·
 
 ### 装完后第一句试试
 
-> 使用 dsh-gitforge 对当前工作区执行一次快速检查并输出结构化摘要。
+> 使用 dsh-forge-git 对当前工作区执行一次快速检查并输出结构化摘要。
 
 ## 简介
 
-`dsh-gitforge`将 GitLab（含企业自建实例及自定义 CA PEM 证书）与 Gitee API 统一抽象为零重型依赖连接器。基于 Node 24 原生 `fetch` 通信，自动将 MR/PR Diff 截断至 `<=8 KB` 并与 `dsh-auto-review` 评审格式兼容；令牌通过 `dsh-keyseam` 宿主侧注入，默认只读模式隐藏全部写入工具。
+`dsh-forge-git`将 GitLab（含企业自建实例及自定义 CA PEM 证书）与 Gitee API 统一抽象为零重型依赖连接器。基于 Node 24 原生 `fetch` 通信，自动将 MR/PR Diff 截断至 `<=8 KB` 并与 `dsh-auto-review` 评审格式兼容；令牌通过 `dsh-keyseam` 宿主侧注入，默认只读模式隐藏全部写入工具。
 
 ## 快速上手
 
 安装插件并在 Profile 中引入 `cordis.patch.yml`：
 
 ```bash
-dsh plugin --profile <name> add dsh-gitforge
+dsh plugin --profile <name> add dsh-forge-git
 ```
 
 ```yaml
 - insert:
     - id: perrylink-gitlab-bot
-      name: 'dsh-gitforge'
+      name: 'dsh-forge-git'
       config:
         enabled: true
         readOnly: true
@@ -107,7 +107,7 @@ dsh plugin --profile <name> add dsh-gitforge
 
 ## 生态与互操作
 
-`dsh-gitforge`（`perrylink-gitlab-bot`）属于 PerryLink Wave 2 桥接套件，与 `dsh-keyseam`、`dsh-auto-review` 原生协作。完整插件家族见 [docs/family.md](docs/family.md)。
+`dsh-forge-git`（`perrylink-gitlab-bot`）属于 PerryLink Wave 2 桥接套件，与 `dsh-keyseam`、`dsh-auto-review` 原生协作。完整插件家族见 [docs/family.md](docs/family.md)。
 
 ## 开发与许可证
 
