@@ -9,6 +9,7 @@ import {
 import { GitForgeBridge } from './core.js'
 import { truncateDiff } from './guards.js'
 import { formatSetupHintText } from './internal/setup-hint.js'
+import { isFiberLive } from '@perrylink/dsh-core/runtime/lifecycle'
 
 export * from './contracts.js'
 export * from './core.js'
@@ -148,8 +149,8 @@ export function createTools(bridge: GitForgeBridge, config: GitForgeConfig, appr
 }
 
 export async function apply(ctx: GitForgeContext, rawConfig: Partial<GitForgeConfig> = {}): Promise<void> {
+  if (!isFiberLive(ctx)) return
   const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
-  if (fiber?.isDisposed || fiber?.signal?.aborted) return
   const config: GitForgeConfig = { ...DEFAULT_GITFORGE_CONFIG, ...rawConfig }
   const bridge = new GitForgeBridge(config)
   if (!config.enabled) return
