@@ -8,13 +8,13 @@
 **面向 DeepSeek Harness 的 GitLab + Gitee 统一代码托管连接器：基于 Node 24 原生 `fetch`、支持企业自建实例自定义 CA PEM、受控 Diff 截断、`dsh-keyseam` 认证与三层只读防护。**
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · 零运行时依赖
+DSH `>=0.4.0-rc.1 <0.5.0-0`（兼容 `0.4.1-alpha.1` PTC 默认模式） · Node `^24.22.3 || >=26.13.1` · Apache-2.0 · 零运行时依赖
 <!-- /automd:compat -->
 
 
 ### 装完后第一句试试
 
-> 使用 dsh-forge-git 对当前工作区执行一次快速检查并输出结构化摘要。
+> 用 `gitforge_list_mrs` 列出我名下最近更新的 5 个 GitLab / Gitee MR，并用 `gitforge_get_mr_diff` 拉取受控截断补丁。
 
 ## 简介
 
@@ -84,9 +84,9 @@ dsh plugin --profile <name> add dsh-forge-git
 
 ## 兼容性
 
-- **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**：`>=24.9.0 <25 || >=26.13.1`
-- **对等依赖**：`@deepseek-ai/cordis ^4.2.1`、`@deepseek-ai/dsh-tools >=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0`
+- **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`（兼容 `0.4.1-alpha.1` PTC 默认模式）
+- **Node.js**：`^24.22.3 || >=26.13.1`
+- **对等依赖**：`@deepseek-ai/cordis ^4.3.0`、`@deepseek-ai/dsh-tools >=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0`
 - **运行时依赖**：无（零依赖）
 
 ## 扩展与进阶
